@@ -34,5 +34,8 @@
   },
   "1.4.0": {
     "en": "Added AM/PM support for the digital clock."
+  },
+  "1.5.0": {
+    "en": "Added Number Flow Clock."
   }
 }
