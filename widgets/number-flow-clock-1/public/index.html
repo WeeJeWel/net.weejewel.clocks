@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Flow Clock</title>
+    <link href="./styles.css" rel="stylesheet">
+    <script src="./number-flow.min.js"></script>
+</head>
+
+<body>
+    <div class="clock" role="timer" aria-live="off">
+        <div class="clock-group" aria-hidden="true">
+            <number-flow data-will-change></number-flow>
+            <span id="am_pm"></span>
+        </div>
+        <div class="clock-group" aria-hidden="true">
+            <number-flow data-will-change></number-flow>
+        </div>
+        <div class="clock-group" aria-hidden="true">
+            <number-flow data-will-change></number-flow>
+        </div>
+    </div>
+
+    <script>
+        function onHomeyReady(Homey) {
+            const clock = document.querySelector('.clock');
+            const groups = document.querySelectorAll('number-flow');
+            const amPm = document.getElementById('am_pm');
+            let use24HourClock = Homey.getSettings().use24HourClock !== false;
+
+            groups.forEach(group => {
+                group.locales = 'en-US';
+                group.format = { minimumIntegerDigits: 2 };
+                group.digits = { 1: { max: 5 } };
+                group.trend = 1;
+            });
+
+            function updateClock() {
+                const now = new Date();
+                const hours = use24HourClock ? now.getHours() : now.getHours() % 12 || 12;
+                const hh = String(hours).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const ss = String(now.getSeconds()).padStart(2, '0');
+                const suffix = use24HourClock ? '' : now.getHours() >= 12 ? 'PM' : 'AM';
+
+                groups[0].update(hours);
+                groups[1].update(now.getMinutes());
+                groups[2].update(now.getSeconds());
+                amPm.textContent = suffix;
+                clock.setAttribute('aria-label', `${hh}:${mm}:${ss}${suffix ? ` ${suffix}` : ''}`);
+            }
+
+            updateClock();
+            setTimeout(function tick() {
+                updateClock();
+                setTimeout(tick, 1000 - new Date().getMilliseconds());
+            }, 1000 - new Date().getMilliseconds());
+
+            Homey.on('settings.set', () => {
+                use24HourClock = Homey.getSettings().use24HourClock !== false;
+                updateClock();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) updateClock();
+            });
+
+            Homey.ready({ height: clock.offsetHeight });
+        }
+    </script>
+</body>
+
+</html>

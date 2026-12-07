@@ -1,0 +1,37 @@
+html,
+body {
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+.clock {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--homey-su-3, 12px);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13.6vw;
+    font-weight: 500;
+    font-variant-numeric: normal;
+    white-space: nowrap;
+    color: #FFFFFF;
+}
+
+.clock-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.5em;
+    border-radius: var(--homey-border-radius-default, 12px);
+    overflow: hidden;
+    background-color: #1F2029;
+}
+
+#am_pm {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    font-size: 11px;
+    line-height: 1;
+}

@@ -166,6 +166,23 @@
       "transparent": true,
       "settings": [],
       "id": "ns"
+    },
+    "number-flow-clock-1": {
+      "name": {
+        "en": "Number Flow Clock"
+      },
+      "transparent": true,
+      "settings": [
+        {
+          "id": "use24HourClock",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Use 24-hour clock"
+          }
+        }
+      ],
+      "id": "number-flow-clock-1"
     }
   }
 }

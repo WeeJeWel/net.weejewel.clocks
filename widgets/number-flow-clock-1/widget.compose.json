@@ -1,0 +1,16 @@
+{
+  "name": {
+    "en": "Number Flow Clock"
+  },
+  "transparent": true,
+  "settings": [
+    {
+      "id": "use24HourClock",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Use 24-hour clock"
+      }
+    }
+  ]
+}
